@@ -1,0 +1,97 @@
+# Copyright (c) 2026 OpenHarmony Lenovo wt86528 port
+# Licensed under the Apache License, Version 2.0 (the "License");
+#
+# OpenGL ES / EGL implementation for msm8916 (Adreno 3xx, mainline DRM).
+#
+# The OHOS graphic_2d EGL wrapper dlopens libEGL_impl.so, libGLESv1_impl.so,
+# libGLESv2_impl.so and libGLESv3_impl.so at runtime.  The prebuilt Mesa 22.2.4
+# libraries here are built with the OHOS EGL platform and the freedreno
+# gallium driver, providing hardware rendering through /dev/dri/renderD128.
+# libgallium_dri.so is exposed to the Mesa loader as msm_dri.so.
+
+import("//build/ohos.gni")
+
+gpu_prebuilt_dir = "prebuilts/arm64"
+
+group("gpu_group") {
+  deps = [
+    ":libEGL.so.1.0.0",
+    ":libgbm.so.1.0.0",
+    ":libglapi.so.0.0.0",
+    ":libGLESv1_CM.so.1.1.0",
+    ":libGLESv2.so.2.0.0",
+    ":libgallium_dri.so",
+  ]
+}
+
+ohos_prebuilt_shared_library("libglapi.so.0.0.0") {
+  source = "$gpu_prebuilt_dir/libglapi.so.0.0.0"
+  install_images = [ system_base_dir ]
+  module_install_dir = "lib64"
+  subsystem_name = "opc_soc_products"
+  part_name = "qualcomm_msm8916"
+  install_enable = true
+  symlink_target_name = [
+    "libglapi.so",
+    "libglapi.so.0",
+  ]
+}
+
+ohos_prebuilt_shared_library("libEGL.so.1.0.0") {
+  source = "$gpu_prebuilt_dir/libEGL.so.1.0.0"
+  install_images = [ system_base_dir ]
+  module_install_dir = "lib64"
+  subsystem_name = "opc_soc_products"
+  part_name = "qualcomm_msm8916"
+  install_enable = true
+  symlink_target_name = [ "libEGL_impl.so" ]
+}
+
+ohos_prebuilt_shared_library("libgbm.so.1.0.0") {
+  source = "$gpu_prebuilt_dir/libgbm.so.1.0.0"
+  install_images = [ system_base_dir ]
+  module_install_dir = "lib64"
+  subsystem_name = "opc_soc_products"
+  part_name = "qualcomm_msm8916"
+  install_enable = true
+  symlink_target_name = [
+    "libgbm.so",
+    "libgbm.so.1",
+  ]
+}
+
+ohos_prebuilt_shared_library("libGLESv1_CM.so.1.1.0") {
+  source = "$gpu_prebuilt_dir/libGLESv1_CM.so.1.1.0"
+  install_images = [ system_base_dir ]
+  module_install_dir = "lib64"
+  subsystem_name = "opc_soc_products"
+  part_name = "qualcomm_msm8916"
+  install_enable = true
+  symlink_target_name = [ "libGLESv1_impl.so" ]
+}
+
+ohos_prebuilt_shared_library("libGLESv2.so.2.0.0") {
+  source = "$gpu_prebuilt_dir/libGLESv2.so.2.0.0"
+  install_images = [ system_base_dir ]
+  module_install_dir = "lib64"
+  subsystem_name = "opc_soc_products"
+  part_name = "qualcomm_msm8916"
+  install_enable = true
+  symlink_target_name = [
+    "libGLESv2_impl.so",
+    "libGLESv3_impl.so",
+  ]
+}
+
+ohos_prebuilt_shared_library("libgallium_dri.so") {
+  source = "$gpu_prebuilt_dir/libgallium_dri.so"
+  install_images = [ system_base_dir ]
+  module_install_dir = "lib64"
+  subsystem_name = "opc_soc_products"
+  part_name = "qualcomm_msm8916"
+  install_enable = true
+  symlink_target_name = [
+    "msm_dri.so",
+    "kgsl_dri.so",
+  ]
+}

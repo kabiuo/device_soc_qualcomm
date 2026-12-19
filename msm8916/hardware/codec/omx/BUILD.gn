@@ -1,0 +1,14 @@
+# Copyright (c) 2026 OpenHarmony Lenovo wt86528 port
+# Licensed under the Apache License, Version 2.0 (the "License");
+import("//build/ohos.gni")
+
+ohos_shared_library("libOMX_Core") {
+  sources = [ "omx_core_stub.cpp" ]
+  output_name = "OMX_Core"
+  external_deps = [ "openmax:libopenmax_static" ]
+  innerapi_tags = [ "passthrough_indirect" ]
+  install_enable = true
+  install_images = [ chipset_base_dir ]
+  subsystem_name = "opc_soc_products"
+  part_name = "qualcomm_msm8916"
+}
