@@ -1,3 +1,6 @@
+> **适配 OpenHarmony 分支**：`OpenHarmony_MobileOS_7.0.2`  
+> **该分支最后提交记录（manifest）**：`b21c1592fa97449910393f232cb33e11964c0075`（2026-12-10，`init OpenHarmony_MobileOS_7.0.2`）
+
 # Qualcomm MSM8916 SoC OpenHarmony 7 支持
 
 本仓库是 Qualcomm MSM8916 SoC 在 OpenHarmony 7 上的硬件适配代码，当前用于
